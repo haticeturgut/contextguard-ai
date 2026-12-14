@@ -1,0 +1,60 @@
+modules:
+  jira:projectPage:
+    - key: corporate-memory-keeper-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ContextGuard AI 
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:issueContext:
+    - key: corporate-memory-keeper-context
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ContextGuard AI 
+      label: ContextGuard AI 
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:issuePanel:
+    - key: corporate-memory-keeper-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native 
+      title: ContextGuard AI 
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  trigger:
+    - key: issue-updated-trigger
+      function: trigger-fn
+      events:
+        - avi:jira:updated:issue
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: trigger-fn
+      handler: index.onIssueUpdated
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/95873779-d217-407f-ac32-eab2c8d7f503
+permissions:
+  scopes:
+    - write:page:confluence
+    - read:space:confluence
+    - read:page:confluence
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+    - write:confluence-content
+    - search:confluence
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: generativelanguage.googleapis.com
